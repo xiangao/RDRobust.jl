@@ -73,3 +73,13 @@ using Statistics
         @test_logs min_level = Base.CoreLogging.Warn rdrobust(y, x; covs = reshape(cos.(1:n), :, 1), h = 3.0, b = 3.0)
     end
 end
+
+using RDRobust
+@testset "RD plot bin membership" begin
+    x=collect(-99.5:1.:99.5)
+    y=sin.(x)+0.05.*x
+    p=rdplot(y,x;nbins=4)
+    @test p.vars_bins.rdplot_N == fill(25,8)
+    @test all(p.vars_bins.rdplot_min_bin .<= p.vars_bins.rdplot_mean_x .<= p.vars_bins.rdplot_max_bin)
+    @test all(>(0), rdplot(y,x;scale=0.65).J)
+end

@@ -382,8 +382,8 @@ function rdplot(y, x; c=0.0, p=4, nbins=nothing, binselect="esmv", scale=nothing
         meth = "qs"; J_IMSE = J_qs_chk_dw; J_MV = J_qs_chk_mv
     end
     
-    J_star_l = Int(scale_l * J_star_orig[1])
-    J_star_r = Int(scale_r * J_star_orig[2])
+    J_star_l = max(1, ceil(Int, scale_l * J_star_orig[1]))
+    J_star_r = max(1, ceil(Int, scale_r * J_star_orig[2]))
     
     if !isnothing(nbins)
         J_star_l = nbins_l
@@ -399,19 +399,9 @@ function rdplot(y, x; c=0.0, p=4, nbins=nothing, binselect="esmv", scale=nothing
     jumps_l = meth == "es" ? collect(range(x_min, c, length=J_star_l + 1)) : quantile(x_l, range(0, 1, length=J_star_l + 1))
     jumps_r = meth == "es" ? collect(range(c, x_max, length=J_star_r + 1)) : quantile(x_r, range(0, 1, length=J_star_r + 1))
     
-    function find_interval(val, jumps, side)
-        idx = searchsortedfirst(jumps, val)
-        if side == "right"
-            idx = searchsortedlast(jumps, val)
-        end
-        return idx
-    end
-    
-    bin_x_l = [find_interval(v, jumps_l, "right") for v in x_l]
-    bin_x_l = clamp.(bin_x_l, 1, J_star_l)
-    bin_x_r = [find_interval(v, jumps_r, "left") for v in x_r]
-    bin_x_r = clamp.(bin_x_r, 1, J_star_r)
-    
+    bin_x_l = [clamp(searchsortedlast(jumps_l, v), 1, J_star_l) for v in x_l]
+    bin_x_r = [clamp(searchsortedlast(jumps_r, v), 1, J_star_r) for v in x_r]
+
     # Bin means
     df_l = DataFrame(bin=bin_x_l, y=y_l, x=x_l)
     rdplot_l = combine(groupby(df_l, :bin), :y => mean => :y_mean, :x => mean => :x_mean, :y => length => :n, :y => std => :y_std)
@@ -421,9 +411,9 @@ function rdplot(y, x; c=0.0, p=4, nbins=nothing, binselect="esmv", scale=nothing
     
     # Fill missing bins
     full_l = DataFrame(bin=1:J_star_l)
-    rdplot_l = leftjoin(full_l, rdplot_l, on=:bin)
+    rdplot_l = sort!(leftjoin(full_l, rdplot_l, on=:bin), :bin)
     full_r = DataFrame(bin=1:J_star_r)
-    rdplot_r = leftjoin(full_r, rdplot_r, on=:bin)
+    rdplot_r = sort!(leftjoin(full_r, rdplot_r, on=:bin), :bin)
     
     rdplot_mean_bin_l = [(jumps_l[i] + jumps_l[i+1])/2 for i in 1:J_star_l]
     rdplot_mean_bin_r = [(jumps_r[i] + jumps_r[i+1])/2 for i in 1:J_star_r]
