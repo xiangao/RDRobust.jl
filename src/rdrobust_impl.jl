@@ -47,8 +47,8 @@ end
              h=nothing, b=nothing, kernel="tri", bwselect="mserd", vce="nn",
              cluster=nothing, level=95.0, covs=nothing, kwargs...)
 
-Local polynomial regression discontinuity (RD) point estimator with robust
-bias-corrected confidence intervals (Calonico, Cattaneo & Titiunik, 2014).
+To estimate the jump we fit a polynomial locally on each side of the cutoff. For the
+interval we use the robust bias correction of Calonico, Cattaneo & Titiunik (2014).
 
 # Arguments
 - `y`, `x`: outcome and running variable (vectors).

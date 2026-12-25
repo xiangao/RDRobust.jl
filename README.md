@@ -1,8 +1,6 @@
 # RDRobust.jl
 
-`RDRobust.jl` is a Julia implementation of the main `rdrobust` workflow for
-regression discontinuity designs. It follows the estimators and bandwidth
-selectors developed by Calonico, Cattaneo, Farrell, and Titiunik.
+I use `rdrobust` to estimate the jump at a cutoff. In `RDRobust.jl` I do the same calculation in Julia using the estimators and bandwidth selectors of Calonico, Cattaneo, Farrell, and Titiunik.
 
 Full documentation: **https://xiangao.github.io/RDRobust.jl/dev/**
 
@@ -12,19 +10,12 @@ Full documentation: **https://xiangao.github.io/RDRobust.jl/dev/**
 - **`rdbwselect`**: Data-driven bandwidth selectors for RD designs.
 - **`rdplot`**: Data-driven RD plots (returns data frames for plotting).
 
-Supports:
-- Local linear, local quadratic, and higher-order polynomial fits.
-- MSE-optimal and CER-optimal bandwidth selection.
-- Covariate adjustment.
-- Cluster-robust inference.
-- Nearest neighbor variance estimation.
-- Fuzzy RD designs.
-- Multiple kernels: Triangular (default), Epanechnikov, and Uniform.
+Suppose we fit a line on each side of the cutoff. We can also fit a quadratic or a higher
+order polynomial. By default we use a triangular kernel. We can change it to Epanechnikov or
+uniform and choose the bandwidth by MSE or CER. We can adjust for covariates, allow for
+clustering and estimate the variance using nearest neighbors. We can do fuzzy RD too.
 
-Estimates, standard errors and bandwidths match R `rdrobust` 4.0.0 to 1e-6 on the
-test cases in `test/` (sharp and fuzzy, with and without covariates). When
-covariates are collinear with the local polynomial inside the bandwidth, the
-covariate-adjusted jump is not identified and `rdrobust` warns.
+I compared the estimates, standard errors and bandwidths with those from `rdrobust` 4.0.0 in R. In the examples in `test/` the differences are within 1e-6. We tried sharp and fuzzy RD both with and without covariates. What if one covariate is a linear combination of the local polynomial terms inside the bandwidth? We can’t identify the adjusted jump. In this case `rdrobust` gives a warning.
 
 ## Installation
 

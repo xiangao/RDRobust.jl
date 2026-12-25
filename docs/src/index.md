@@ -11,10 +11,10 @@ bandwidth selectors developed by Calonico, Cattaneo, Farrell, and Titiunik.
 - [`rdbwselect`](@ref): data-driven bandwidth selectors for RD designs.
 - [`rdplot`](@ref): data-driven RD plots (returns data frames for plotting).
 
-Supports local linear/quadratic/higher-order polynomial fits, MSE- and
-CER-optimal bandwidth selection, covariate adjustment, cluster-robust
-inference, nearest-neighbor variance estimation, fuzzy RD designs, and the
-triangular/Epanechnikov/uniform kernels.
+I usually start with a local linear fit and a triangular kernel. We can use a quadratic or a
+higher order polynomial and an Epanechnikov or uniform kernel. We can choose the bandwidth
+by MSE or CER, add covariates, allow for clustering and use nearest neighbors for the
+variance. We can also do fuzzy RD.
 
 ## Installation
 
